@@ -52,7 +52,7 @@ Considerando che lavoriamo con immagini a colori, è essenziale incorporare ques
 
 Ora procediamo con l'implementazione dell'architettura della rete neurale.
 
-import os
+`import os
 # importante rinominare path melanoma/DermMel/train_sep in :
 # /content/melanoma/DermMel/train
 
@@ -109,6 +109,6 @@ model = tf.keras.models.Sequential([
     tf.keras.layers.Dense(1, activation='sigmoid')
 ])
 
-model.summary()
+model.summary()`
 
 
