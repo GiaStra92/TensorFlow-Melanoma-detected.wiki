@@ -52,6 +52,63 @@ Considerando che lavoriamo con immagini a colori, è essenziale incorporare ques
 
 Ora procediamo con l'implementazione dell'architettura della rete neurale.
 
+import os
+# importante rinominare path melanoma/DermMel/train_sep in :
+# /content/melanoma/DermMel/train
 
+
+
+
+current_path = '/content/melanoma/DermMel/train_sep'
+
+new_path = '/content/melanoma/DermMel/train'
+
+os.rename(current_path, new_path)
+
+
+
+
+# cartelle di apprendimento e validazione
+
+base_dir = '/content/melanoma/DermMel'
+train_dir = os.path.join(base_dir, 'train')
+validation_dir = os.path.join(base_dir, 'valid')
+
+# puntiamo alle cartelle di Melanoma e NotMelanoma per il training
+train_Melanoma_dir = os.path.join(train_dir, 'Melanoma')
+train_NotMelanoma_dir = os.path.join(train_dir, 'NotMelanoma')
+
+# puntiamo alle cartelle di Melanoma e NotMelanoma per la validazione
+validation_Melanoma_dir = os.path.join(validation_dir, 'Melanoma')
+validation_NotMelanoma_dir = os.path.join(validation_dir, 'NotMelanoma')
+
+
+
+
+
+import tensorflow as tf
+
+# Creiamo un modello sequenziale per la classificazione di immagini
+
+model = tf.keras.models.Sequential([
+    # Strato Conv2D iniziale, specificando la dimensione di input
+    tf.keras.layers.Conv2D(16, (3,3), activation='relu', input_shape=(150, 150, 3)),
+    # Strato di MaxPooling 2D per ridurre la dimensione
+    tf.keras.layers.MaxPooling2D(2,2),
+    # Aggiungiamo un ulteriore strato Conv2D seguito da MaxPooling
+    tf.keras.layers.Conv2D(32, (3,3), activation='relu'),
+    tf.keras.layers.MaxPooling2D(2,2),
+    # Un altro strato Conv2D con MaxPooling per catturare feature più complesse
+    tf.keras.layers.Conv2D(64, (3,3), activation='relu'),
+    tf.keras.layers.MaxPooling2D(2,2),
+    # Appiattiamo i risultati per passarli a uno strato denso per la classificazione
+    tf.keras.layers.Flatten(),
+    # Definiamo uno strato denso con 512 neuroni per elaborare le informazioni
+    tf.keras.layers.Dense(512, activation='relu'),
+    # Uno strato di output con un singolo neurone; 0 per benigno, 1 per maligno
+    tf.keras.layers.Dense(1, activation='sigmoid')
+])
+
+model.summary()
 
 
